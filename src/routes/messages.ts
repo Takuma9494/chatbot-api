@@ -43,6 +43,9 @@ messages.post('/', async (c) => {
 
     // 会話履歴を取得してOpenAI APIに送信
     const conversationHistory = await getConversationHistory(conversation_id)
+
+    
+
     const aiResponse = await sendMessageToOpenAI(conversationHistory)
 
     // AIの応答を保存

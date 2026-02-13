@@ -1,28 +1,20 @@
-import 'dotenv/config'
-import { Hono } from 'hono'
-import { cors } from 'hono/cors'
-import conversations from './routes/conversations.js'
-import messages from './routes/messages.js'
+// src/types/index.ts
 
-const app = new Hono()
+// --- 既存の定義 ---
+export interface SendMessageRequest {
+  conversation_id: string;
+  message: string;
+}
 
-// CORS設定
-app.use('/*', cors())
+export interface CreateConversationRequest {
+  title?: string;
+}
 
-// ルート
-app.route('/api/conversations', conversations)
-app.route('/api/messages', messages)
-
-// ヘルスチェック
-app.get('/', (c) => {
-  return c.json({ message: 'Chatbot API is running', version: '1.0.0' })
-})
-
-// サーバー起動
-const port = parseInt(process.env.PORT || '3000')
-console.log(`Server is running on http://localhost:${port}`)
-
-export default {
-  port,
-  fetch: app.fetch
+// --- 今回追加する定義 ---
+export interface SendMessageResponse {
+  message_id: string;
+  conversation_id: string;
+  role: 'assistant' | 'user';
+  content: string;
+  created_at: string;
 }
